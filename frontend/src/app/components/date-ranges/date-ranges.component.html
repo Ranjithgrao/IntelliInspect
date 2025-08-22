@@ -1,0 +1,182 @@
+<div class="date-ranges-container">
+  <!-- Step Progress Indicator -->
+  <div class="step-progress">
+    <h2>Step 2 of 4</h2>
+  </div>
+
+  <!-- Tab Navigation -->
+  <div class="tab-navigation">
+    <div class="tab" [routerLink]="['/upload-dataset']">Upload Dataset</div>
+    <div class="tab active">Date Ranges</div>
+    <div class="tab disabled">Model Training</div>
+    <div class="tab disabled">Simulation</div>
+  </div>
+
+  <!-- Three Period Cards -->
+  <div class="period-cards">
+    <!-- Training Period Card -->
+    <mat-card class="period-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar color="primary">school</mat-icon>
+        <mat-card-title>Training Period</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="date-inputs">
+          <mat-form-field appearance="outline">
+            <mat-label>Start Date</mat-label>
+            <input matInput [matDatepicker]="trainingStartPicker" 
+                   [(ngModel)]="trainingPeriod.startDate" 
+                   [min]="minDate" [max]="maxDate"
+                   (dateChange)="onDateChange()">
+            <mat-datepicker-toggle matSuffix [for]="trainingStartPicker"></mat-datepicker-toggle>
+            <mat-datepicker #trainingStartPicker></mat-datepicker>
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline">
+            <mat-label>End Date</mat-label>
+            <input matInput [matDatepicker]="trainingEndPicker" 
+                   [(ngModel)]="trainingPeriod.endDate" 
+                   [min]="trainingPeriod.startDate || minDate" [max]="maxDate"
+                   (dateChange)="onDateChange()">
+            <mat-datepicker-toggle matSuffix [for]="trainingEndPicker"></mat-datepicker-toggle>
+            <mat-datepicker #trainingEndPicker></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Testing Period Card -->
+    <mat-card class="period-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar color="accent">quiz</mat-icon>
+        <mat-card-title>Testing Period</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="date-inputs">
+          <mat-form-field appearance="outline">
+            <mat-label>Start Date</mat-label>
+            <input matInput [matDatepicker]="testingStartPicker" 
+                   [(ngModel)]="testingPeriod.startDate" 
+                   [min]="trainingPeriod.endDate || minDate" [max]="maxDate"
+                   (dateChange)="onDateChange()">
+            <mat-datepicker-toggle matSuffix [for]="testingStartPicker"></mat-datepicker-toggle>
+            <mat-datepicker #testingStartPicker></mat-datepicker>
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline">
+            <mat-label>End Date</mat-label>
+            <input matInput [matDatepicker]="testingEndPicker" 
+                   [(ngModel)]="testingPeriod.endDate" 
+                   [min]="testingPeriod.startDate || minDate" [max]="maxDate"
+                   (dateChange)="onDateChange()">
+            <mat-datepicker-toggle matSuffix [for]="testingEndPicker"></mat-datepicker-toggle>
+            <mat-datepicker #testingEndPicker></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Simulation Period Card -->
+    <mat-card class="period-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar color="warn">insights</mat-icon>
+        <mat-card-title>Simulation Period</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="date-inputs">
+          <mat-form-field appearance="outline">
+            <mat-label>Start Date</mat-label>
+            <input matInput [matDatepicker]="simulationStartPicker" 
+                   [(ngModel)]="simulationPeriod.startDate" 
+                   [min]="testingPeriod.endDate || minDate" [max]="maxDate"
+                   (dateChange)="onDateChange()">
+            <mat-datepicker-toggle matSuffix [for]="simulationStartPicker"></mat-datepicker-toggle>
+            <mat-datepicker #simulationStartPicker></mat-datepicker>
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline">
+            <mat-label>End Date</mat-label>
+            <input matInput [matDatepicker]="simulationEndPicker" 
+                   [(ngModel)]="simulationPeriod.endDate" 
+                   [min]="simulationPeriod.startDate || minDate" [max]="maxDate"
+                   (dateChange)="onDateChange()">
+            <mat-datepicker-toggle matSuffix [for]="simulationEndPicker"></mat-datepicker-toggle>
+            <mat-datepicker #simulationEndPicker></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Validation Message -->
+  <div class="validation-message" *ngIf="validationMessage">
+    <mat-icon [color]="isValidationSuccessful ? 'primary' : 'warn'">
+      {{ isValidationSuccessful ? 'check_circle' : 'error' }}
+    </mat-icon>
+    <span>{{ validationMessage }}</span>
+  </div>
+
+  <!-- Range Summary Cards (post-validation) -->
+  <div class="range-summary-cards" *ngIf="isValidationSuccessful && validationResults">
+    <mat-card class="summary-card training">
+      <mat-card-content>
+        <h3><mat-icon>school</mat-icon> Training Period</h3>
+        <p class="duration">{{ validationResults.training.duration }} days</p>
+        <p class="range">{{ formatDateRange(trainingPeriod) }}</p>
+        <p class="records">{{ validationResults.training.recordCount | number }} records</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card testing">
+      <mat-card-content>
+        <h3><mat-icon>quiz</mat-icon> Testing Period</h3>
+        <p class="duration">{{ validationResults.testing.duration }} days</p>
+        <p class="range">{{ formatDateRange(testingPeriod) }}</p>
+        <p class="records">{{ validationResults.testing.recordCount | number }} records</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card simulation">
+      <mat-card-content>
+        <h3><mat-icon>insights</mat-icon> Simulation Period</h3>
+        <p class="duration">{{ validationResults.simulation.duration }} days</p>
+        <p class="range">{{ formatDateRange(simulationPeriod) }}</p>
+        <p class="records">{{ validationResults.simulation.recordCount | number }} records</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Timeline Bar Chart -->
+  <div class="timeline-chart" *ngIf="isValidationSuccessful && validationResults">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Timeline Bar Chart</mat-card-title>
+        <mat-card-subtitle>Data volume per month color-coded by period</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <canvas #timelineChart width="800" height="400"></canvas>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <button mat-raised-button 
+            color="primary" 
+            [disabled]="!canValidate() || isValidating"
+            (click)="validateDateRanges()">
+      <mat-icon>check_circle</mat-icon>
+      Validate Ranges
+    </button>
+    
+    <button mat-raised-button 
+            color="accent" 
+            [disabled]="!isValidationSuccessful"
+            [routerLink]="['/model-training']">
+      <mat-icon>arrow_forward</mat-icon>
+      Next
+    </button>
+  </div>
+
+  <mat-progress-bar *ngIf="isValidating" mode="indeterminate"></mat-progress-bar>
+</div>

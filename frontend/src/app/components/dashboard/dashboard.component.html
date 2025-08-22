@@ -1,0 +1,97 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <div class="header-content">
+      <div class="title-section">
+        <h1>IntelliInspect Dashboard</h1>
+        <p class="dashboard-subtitle">Real-Time Predictive Quality Control System</p>
+      </div>
+      <div class="header-actions">
+        <button 
+          mat-stroked-button 
+          color="warn" 
+          (click)="resetWorkflow()"
+          class="reset-button">
+          <mat-icon>refresh</mat-icon>
+          Reset Workflow
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Workflow Progress Section -->
+  <mat-card class="progress-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar color="primary">timeline</mat-icon>
+      <mat-card-title>Workflow Progress</mat-card-title>
+      <mat-card-subtitle>Complete each step to proceed to the next</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="workflow-steps">
+        <div class="step" [class.completed]="isStepCompleted(1)" [class.active]="currentStep === 1">
+          <div class="step-number">
+            <mat-icon *ngIf="isStepCompleted(1); else stepNumber1">check_circle</mat-icon>
+            <ng-template #stepNumber1>1</ng-template>
+          </div>
+          <div class="step-content">
+            <h3>Upload Dataset</h3>
+            <p>Upload and analyze your CSV dataset</p>
+          </div>
+        </div>
+        
+        <div class="step" [class.completed]="isStepCompleted(2)" [class.active]="currentStep === 2" [class.locked]="!isStepCompleted(1)">
+          <div class="step-number">
+            <mat-icon *ngIf="isStepCompleted(2); else stepNumber2">check_circle</mat-icon>
+            <ng-template #stepNumber2>2</ng-template>
+          </div>
+          <div class="step-content">
+            <h3>Configure Date Ranges</h3>
+            <p>Set training, testing, and simulation periods</p>
+          </div>
+        </div>
+        
+        <div class="step" [class.completed]="isStepCompleted(3)" [class.active]="currentStep === 3" [class.locked]="!isStepCompleted(2)">
+          <div class="step-number">
+            <mat-icon *ngIf="isStepCompleted(3); else stepNumber3">check_circle</mat-icon>
+            <ng-template #stepNumber3>3</ng-template>
+          </div>
+          <div class="step-content">
+            <h3>Train Model</h3>
+            <p>Train and evaluate ML model</p>
+          </div>
+        </div>
+        
+        <div class="step" [class.completed]="isStepCompleted(4)" [class.active]="currentStep === 4" [class.locked]="!isStepCompleted(3)">
+          <div class="step-number">
+            <mat-icon *ngIf="isStepCompleted(4); else stepNumber4">check_circle</mat-icon>
+            <ng-template #stepNumber4>4</ng-template>
+          </div>
+          <div class="step-content">
+            <h3>Run Simulation</h3>
+            <p>Real-time prediction simulation</p>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Action Section -->
+  <div class="action-section">
+    <mat-card class="action-card">
+      <mat-card-content>
+        <div class="next-step-info">
+          <h3>{{ getNextStepTitle() }}</h3>
+          <p>{{ getNextStepDescription() }}</p>
+        </div>
+        <div class="action-buttons">
+          <button 
+            mat-raised-button 
+            color="primary" 
+            [routerLink]="getNextStepRoute()"
+            [disabled]="!canProceedToNextStep()">
+            {{ getNextStepButtonText() }}
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

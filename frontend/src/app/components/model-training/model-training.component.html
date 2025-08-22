@@ -1,0 +1,133 @@
+<div class="model-training-container">
+  <mat-card class="model-training-card">
+    <mat-card-header>
+      <mat-card-title>Model Training & Evaluation</mat-card-title>
+      <mat-card-subtitle>
+        Configure and train your machine learning model
+      </mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+<!-- Train Model Button (Before Training) -->
+<div class="training-configuration" *ngIf="!trainingComplete && !isTraining">
+  <div class="train-button-container">
+    <button mat-raised-button color="primary" (click)="trainModel()" class="train-button">
+      <mat-icon>play_arrow</mat-icon>
+      Train Model
+    </button>
+  </div>
+</div>      <!-- Training Progress Section -->
+      <div *ngIf="isTraining" class="training-progress-section">
+        <h3>Training in Progress</h3>
+        
+        <div class="progress-container">
+          <mat-progress-bar mode="determinate" [value]="trainingProgress"></mat-progress-bar>
+          <div class="progress-percentage">{{ trainingProgress }}%</div>
+        </div>
+        
+        <div class="training-status">
+          <mat-spinner diameter="24"></mat-spinner>
+          <span>Training model... This may take several minutes.</span>
+        </div>
+      </div>
+      
+      <!-- Training Error Section -->
+      <div *ngIf="trainingError" class="training-error-section">
+        <div class="error-container">
+          <mat-icon color="warn">error</mat-icon>
+          <div class="error-message">
+            <h3>Training Error</h3>
+            <p>An error occurred during model training. Please try again or select a different algorithm.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Training Results Section -->
+      <div *ngIf="trainingComplete && evaluationResults" class="training-results">
+        <!-- Status Message -->
+        <div class="status-message">
+          <mat-icon color="primary">check_circle</mat-icon>
+          <span>Model Trained Successfully</span>
+        </div>
+        
+        <!-- Metrics Cards -->
+        <div class="metrics-grid">
+          <mat-card class="metric-card">
+            <mat-card-header>
+              <mat-card-title>Accuracy</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="metric-value">{{(evaluationResults.accuracy * 100) | number:'1.2-2'}}%</div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="metric-card">
+            <mat-card-header>
+              <mat-card-title>Precision</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="metric-value">{{(evaluationResults.precision * 100) | number:'1.2-2'}}%</div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="metric-card">
+            <mat-card-header>
+              <mat-card-title>Recall</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="metric-value">{{(evaluationResults.recall * 100) | number:'1.2-2'}}%</div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="metric-card">
+            <mat-card-header>
+              <mat-card-title>F1-Score</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="metric-value">{{(evaluationResults.f1_score * 100) | number:'1.2-2'}}%</div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Charts Container -->
+        <div class="charts-container">
+          <!-- Training Chart (Line Chart) -->
+          <div class="chart-section">
+            <h3>Training Chart</h3>
+            <canvas #trainingChart width="500" height="300"></canvas>
+          </div>
+
+          <!-- Model Performance Chart (Donut Chart) -->
+          <div class="chart-section">
+            <h3>Model Performance Chart</h3>
+            <canvas #performanceChart width="400" height="300"></canvas>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+    
+    <mat-card-actions>
+      <div class="action-buttons">
+        <!-- Train Model button (Before Training) -->
+        <button 
+          *ngIf="!isTraining && !trainingComplete" 
+          mat-raised-button 
+          color="primary" 
+          (click)="trainModel()">
+          <mat-icon>play_arrow</mat-icon>
+          Train Model
+        </button>
+        
+        <!-- Next button (After Training) -->
+        <button 
+          *ngIf="trainingComplete" 
+          mat-raised-button 
+          color="primary" 
+          (click)="proceedToPrediction()">
+          <mat-icon>arrow_forward</mat-icon>
+          Next
+        </button>
+      </div>
+    </mat-card-actions>
+  </mat-card>
+</div>

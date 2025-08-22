@@ -1,0 +1,50 @@
+<div class="file-upload-container">
+  <div 
+    class="dropzone" 
+    [class.active]="dragOver" 
+    [class.has-file]="selectedFile"
+    (dragover)="onDragOver($event)" 
+    (dragleave)="onDragLeave($event)" 
+    (drop)="onFileDropped($event)"
+  >
+    <ng-container *ngIf="!selectedFile; else fileInfo">
+      <mat-icon class="upload-icon">cloud_upload</mat-icon>
+      <h3>Drag and drop file here</h3>
+      <p>or</p>
+      <button mat-raised-button color="primary" (click)="fileInput.click()">
+        Browse Files
+      </button>
+      <p class="file-hint">Accepted file types: {{ acceptedFileTypes }}</p>
+      <p class="file-hint">Maximum file size: {{ formatFileSize(maxFileSize) }}</p>
+    </ng-container>
+    
+    <ng-template #fileInfo>
+      <div class="selected-file">
+        <div class="file-header">
+          <mat-icon>insert_drive_file</mat-icon>
+          <div class="file-details">
+            <h4>{{ selectedFile?.name }}</h4>
+            <p>{{ selectedFile ? formatFileSize(selectedFile.size) : '' }}</p>
+          </div>
+          <button mat-icon-button color="warn" (click)="removeFile()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+        
+        <mat-progress-bar 
+          *ngIf="isUploading" 
+          [value]="uploadProgress" 
+          color="primary">
+        </mat-progress-bar>
+      </div>
+    </ng-template>
+  </div>
+  
+  <input 
+    #fileInput 
+    type="file" 
+    [accept]="acceptedFileTypes" 
+    style="display: none" 
+    (change)="onFileSelected($event)"
+  >
+</div>

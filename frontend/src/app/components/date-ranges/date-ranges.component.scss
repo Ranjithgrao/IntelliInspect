@@ -1,0 +1,91 @@
+.date-ranges-container {
+  padding: 16px;
+}
+
+.date-ranges-card {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.date-ranges-info {
+  display: flex;
+  background-color: #e3f2fd;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  
+  mat-icon {
+    margin-right: 16px;
+    font-size: 24px;
+    height: 24px;
+    width: 24px;
+  }
+  
+  .info-text {
+    p {
+      margin-top: 0;
+    }
+    
+    ul {
+      padding-left: 20px;
+    }
+  }
+}
+
+.date-range-form {
+  margin-top: 24px;
+}
+
+.date-range-section {
+  margin: 24px 0;
+  
+  h3 {
+    display: flex;
+    align-items: center;
+    color: #424242;
+    margin-bottom: 16px;
+    
+    mat-icon {
+      margin-right: 8px;
+      color: #3f51b5;
+    }
+  }
+}
+
+.date-range-inputs {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  
+  mat-form-field {
+    flex: 1;
+    min-width: 200px;
+  }
+}
+
+.date-range-error {
+  display: flex;
+  align-items: center;
+  color: #f44336;
+  font-size: 12px;
+  margin-top: 4px;
+  
+  mat-icon {
+    font-size: 16px;
+    height: 16px;
+    width: 16px;
+    margin-right: 4px;
+  }
+}
+
+mat-divider {
+  margin: 32px 0;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0;
+  flex-wrap: wrap;
+  gap: 16px;
+}

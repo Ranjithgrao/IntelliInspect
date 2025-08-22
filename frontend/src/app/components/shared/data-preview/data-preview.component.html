@@ -1,0 +1,32 @@
+<div class="data-preview-container">
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading data preview...</p>
+  </div>
+  
+  <div *ngIf="!loading && data.length === 0" class="empty-state">
+    <mat-icon>table_chart</mat-icon>
+    <p>No data available for preview</p>
+  </div>
+  
+  <div *ngIf="!loading && data.length > 0" class="table-container">
+    <h3>Data Preview (First 100 rows)</h3>
+    
+    <div class="table-scroll">
+      <table mat-table [dataSource]="dataSource" class="mat-elevation-z2">
+        <ng-container *ngFor="let column of displayedColumns" [matColumnDef]="column">
+          <th mat-header-cell *matHeaderCellDef>{{ column }}</th>
+          <td mat-cell *matCellDef="let element">{{ element[column] }}</td>
+        </ng-container>
+        
+        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+    
+    <div class="data-stats">
+      <p><strong>Total rows in dataset:</strong> {{ data.length }}</p>
+      <p><strong>Columns:</strong> {{ displayedColumns.length }}</p>
+    </div>
+  </div>
+</div>

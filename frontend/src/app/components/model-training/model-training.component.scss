@@ -1,0 +1,236 @@
+.model-training-container {
+  padding: 16px;
+}
+
+.model-training-card {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.info-panel {
+  display: flex;
+  background-color: #e3f2fd;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  
+  mat-icon {
+    margin-right: 16px;
+    font-size: 24px;
+    height: 24px;
+    width: 24px;
+  }
+  
+  .info-text {
+    p {
+      margin-top: 0;
+    }
+    
+    ul {
+      padding-left: 20px;
+    }
+  }
+}
+
+.model-form {
+  margin-top: 24px;
+}
+
+.algorithm-selection {
+  margin-bottom: 32px;
+  
+  h3 {
+    margin-bottom: 16px;
+    color: #424242;
+  }
+}
+
+.algorithm-toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.algorithm-toggle {
+  flex: 1;
+  min-width: 150px;
+  
+  .algorithm-toggle-content {
+    padding: 8px;
+    text-align: center;
+    
+    .algorithm-name {
+      font-weight: 500;
+    }
+  }
+}
+
+.algorithm-description {
+  margin-top: 16px;
+  color: #666;
+  font-style: italic;
+}
+
+.hyperparameters-section {
+  h3 {
+    margin-bottom: 16px;
+    color: #424242;
+  }
+}
+
+.hyperparameters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.hyperparameter-field {
+  width: 100%;
+}
+
+.training-progress-section {
+  text-align: center;
+  padding: 32px 0;
+  
+  h3 {
+    margin-bottom: 24px;
+  }
+  
+  .progress-container {
+    position: relative;
+    margin-bottom: 24px;
+    
+    .progress-percentage {
+      margin-top: 8px;
+      text-align: center;
+      font-weight: 500;
+    }
+  }
+  
+  .training-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #666;
+  }
+}
+
+.training-error-section {
+  padding: 24px 0;
+  
+  .error-container {
+    display: flex;
+    align-items: flex-start;
+    background-color: #ffebee;
+    padding: 16px;
+    border-radius: 8px;
+    
+    mat-icon {
+      margin-right: 16px;
+      font-size: 24px;
+      height: 24px;
+      width: 24px;
+    }
+    
+    .error-message {
+      h3 {
+        margin-top: 0;
+        color: #d32f2f;
+      }
+    }
+  }
+}
+
+.training-results {
+  padding: 24px 0;
+}
+
+.status-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+  padding: 16px;
+  background-color: #e8f5e8;
+  border-radius: 8px;
+  color: #2e7d32;
+  font-size: 18px;
+  font-weight: 500;
+  
+  mat-icon {
+    margin-right: 12px;
+    font-size: 24px;
+    height: 24px;
+    width: 24px;
+  }
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.metric-card {
+  text-align: center;
+  
+  mat-card-header {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .metric-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #3f51b5;
+    margin: 16px 0;
+  }
+}
+
+.charts-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 32px;
+  
+  .chart-section {
+    text-align: center;
+    
+    h3 {
+      margin-bottom: 16px;
+      color: #424242;
+    }
+    
+    canvas {
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      background-color: #ffffff;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  margin: 32px 0 16px 0;
+  width: 100%;
+}
+
+.train-button-container {
+  display: flex;
+  justify-content: center;
+  margin: 32px 0;
+  
+  .train-button {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+}

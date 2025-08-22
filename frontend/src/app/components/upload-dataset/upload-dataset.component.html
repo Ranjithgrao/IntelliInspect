@@ -1,0 +1,121 @@
+<div class="upload-dataset-container">
+  <!-- Step Progress Indicator -->
+  <div class="step-progress">
+    <h2>Step 1 of 4</h2>
+  </div>
+
+  <!-- Tab Navigation -->
+  <div class="tab-navigation">
+    <div class="tab active">Upload Dataset</div>
+    <div class="tab disabled">Date Ranges</div>
+    <div class="tab disabled">Model Training</div>
+    <div class="tab disabled">Simulation</div>
+  </div>
+
+  <!-- Upload Card -->
+  <mat-card class="upload-card" *ngIf="!uploadSuccess">
+    <mat-card-content>
+      <div class="upload-area" 
+           (dragover)="onDragOver($event)" 
+           (dragleave)="onDragLeave($event)" 
+           (drop)="onDrop($event)"
+           [class.drag-over]="isDragOver">
+        
+        <mat-icon class="upload-icon">cloud_upload</mat-icon>
+        <h3>Upload CSV Dataset</h3>
+        <p class="instruction-text">Click to select a CSV file or drag and drop</p>
+        
+        <input type="file" 
+               #fileInput 
+               accept=".csv" 
+               (change)="onFileSelected($event)" 
+               style="display: none;">
+        
+        <button mat-raised-button 
+                color="primary" 
+                (click)="fileInput.click()"
+                [disabled]="isUploading">
+          <mat-icon>folder_open</mat-icon>
+          Choose File
+        </button>
+        
+        <div *ngIf="selectedFile" class="selected-file">
+          <mat-icon>description</mat-icon>
+          <span>{{ selectedFileName }}</span>
+          <span class="file-size">({{ getFileSize() }})</span>
+        </div>
+        
+        <button mat-raised-button 
+                color="accent" 
+                *ngIf="selectedFile && !isUploading"
+                (click)="uploadDataset()">
+          <mat-icon>cloud_upload</mat-icon>
+          Upload Dataset
+        </button>
+        
+        <mat-progress-bar *ngIf="isUploading" mode="indeterminate"></mat-progress-bar>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Post-upload Info Summary Card -->
+  <mat-card class="summary-card" *ngIf="uploadSuccess && datasetSummary">
+    <mat-card-header>
+      <mat-icon mat-card-avatar>assessment</mat-icon>
+      <mat-card-title>Dataset Summary</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <mat-icon>description</mat-icon>
+          <div class="summary-content">
+            <span class="label">File name</span>
+            <a href="#" class="value file-link">{{ selectedFile?.name }}</a>
+          </div>
+        </div>
+        
+        <div class="summary-item">
+          <mat-icon>format_list_numbered</mat-icon>
+          <div class="summary-content">
+            <span class="label">Total records</span>
+            <span class="value">{{ datasetTotalRecords }}</span>
+          </div>
+        </div>
+        
+        <div class="summary-item">
+          <mat-icon>view_column</mat-icon>
+          <div class="summary-content">
+            <span class="label">Total columns</span>
+            <span class="value">{{ datasetTotalColumns }}</span>
+          </div>
+        </div>
+        
+        <div class="summary-item">
+          <mat-icon>check_circle</mat-icon>
+          <div class="summary-content">
+            <span class="label">Pass Rate</span>
+            <span class="value">{{ datasetPassRate }}%</span>
+          </div>
+        </div>
+        
+        <div class="summary-item">
+          <mat-icon>date_range</mat-icon>
+          <div class="summary-content">
+            <span class="label">Date Range</span>
+            <span class="value">{{ datasetDateRange }}</span>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Next Button -->
+  <div class="action-section">
+    <button mat-raised-button 
+            color="primary" 
+            [disabled]="!uploadSuccess"
+            (click)="navigateNext()">
+      <mat-icon>arrow_forward</mat-icon>
+    </button>
+  </div>
+</div>

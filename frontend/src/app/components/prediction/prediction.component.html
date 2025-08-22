@@ -1,0 +1,181 @@
+<div class="prediction-container">
+  <mat-card class="prediction-card">
+    <mat-card-header>
+      <mat-card-title>Real-Time Prediction Simulation</mat-card-title>
+      <mat-card-subtitle>
+        Run simulations to detect anomalies in real-time
+      </mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <!-- Loading State -->
+      <div *ngIf="isLoading" class="loading-container">
+        <app-loading-spinner [diameter]="50" [message]="'Loading model details...'">
+        </app-loading-spinner>
+      </div>
+      
+      <!-- Model Details Section -->
+      <div *ngIf="!isLoading && modelDetails" class="model-details-section">
+        <h3>Model Information</h3>
+        
+        <div class="model-info-grid">
+          <div class="model-info-item">
+            <div class="info-label">Algorithm</div>
+            <div class="info-value">{{ modelDetails.algorithm | titlecase }}</div>
+          </div>
+          
+          <div class="model-info-item">
+            <div class="info-label">Training Date</div>
+            <div class="info-value">{{ modelDetails.trainingDate | date:'medium' }}</div>
+          </div>
+          
+          <div class="model-info-item">
+            <div class="info-label">Accuracy</div>
+            <div class="info-value">{{ (modelDetails.accuracy * 100).toFixed(2) }}%</div>
+          </div>
+          
+          <div class="model-info-item">
+            <div class="info-label">F1 Score</div>
+            <div class="info-value">{{ (modelDetails.f1Score * 100).toFixed(2) }}%</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Simulation Configuration -->
+      <div *ngIf="!isLoading && !simulationRunning" class="simulation-config-section">
+        <div class="info-panel">
+          <mat-icon color="primary">info</mat-icon>
+          <div class="info-text">
+            <p>Configure and run a real-time prediction simulation:</p>
+            <ul>
+              <li>Set the simulation speed to control how fast data points are processed</li>
+              <li>Adjust the confidence threshold to determine anomaly sensitivity</li>
+              <li>The simulation will use data from your configured simulation date range</li>
+            </ul>
+          </div>
+        </div>
+        
+        <form [formGroup]="predictionForm" class="prediction-form">
+          <!-- Simulation Speed -->
+          <div class="form-field">
+            <h4>Simulation Speed</h4>
+            <mat-button-toggle-group formControlName="simulationSpeed" (change)="onSimulationSpeedChange()" class="speed-toggle-group">
+              <mat-button-toggle value="slow" class="speed-toggle">
+                <mat-icon>slow_motion_video</mat-icon>
+                Slow
+              </mat-button-toggle>
+              <mat-button-toggle value="medium" class="speed-toggle">
+                <mat-icon>play_circle</mat-icon>
+                Medium
+              </mat-button-toggle>
+              <mat-button-toggle value="fast" class="speed-toggle">
+                <mat-icon>fast_forward</mat-icon>
+                Fast
+              </mat-button-toggle>
+              <mat-button-toggle value="realtime" class="speed-toggle">
+                <mat-icon>speed</mat-icon>
+                Real-time
+              </mat-button-toggle>
+            </mat-button-toggle-group>
+          </div>
+          
+          <!-- Confidence Threshold -->
+          <div class="form-field">
+            <h4>Anomaly Detection Threshold</h4>
+            <div class="threshold-slider">
+              <mat-slider min="0" max="1" step="0.01" class="threshold-slider-input">
+                <input matSliderThumb formControlName="confidenceThreshold">
+              </mat-slider>
+              <div class="threshold-value">{{ predictionForm.get('confidenceThreshold')?.value }}</div>
+            </div>
+            <div class="threshold-labels">
+              <span>Less Sensitive</span>
+              <span>More Sensitive</span>
+            </div>
+            <mat-hint>Higher values detect fewer but more certain anomalies</mat-hint>
+          </div>
+        </form>
+      </div>
+      
+      <!-- Simulation Progress -->
+      <div *ngIf="simulationRunning" class="simulation-progress-section">
+        <div class="simulation-controls">
+          <h3>Simulation in Progress</h3>
+          
+          <div class="progress-container">
+            <mat-progress-bar mode="determinate" [value]="simulationProgress"></mat-progress-bar>
+            <div class="progress-percentage">{{ simulationProgress }}%</div>
+          </div>
+          
+          <div class="control-buttons">
+            <button mat-raised-button color="primary" *ngIf="simulationInterval" (click)="pauseSimulation()">
+              <mat-icon>pause</mat-icon>
+              Pause
+            </button>
+            
+            <button mat-raised-button color="primary" *ngIf="!simulationInterval && simulationRunning" (click)="resumeSimulation()">
+              <mat-icon>play_arrow</mat-icon>
+              Resume
+            </button>
+            
+            <button mat-raised-button color="warn" (click)="resetSimulation()">
+              <mat-icon>replay</mat-icon>
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Prediction Chart -->
+      <div class="chart-container">
+        <canvas #predictionChart></canvas>
+      </div>
+      
+      <!-- Results Summary -->
+      <div *ngIf="predictionResults && !isLoading" class="results-summary">
+        <h3>Simulation Results</h3>
+        
+        <div class="results-grid">
+          <div class="result-item">
+            <div class="result-label">Total Data Points</div>
+            <div class="result-value">{{ predictionResults.totalPoints }}</div>
+          </div>
+          
+          <div class="result-item">
+            <div class="result-label">Anomalies Detected</div>
+            <div class="result-value">{{ predictionResults.anomalyCount }}</div>
+          </div>
+          
+          <div class="result-item">
+            <div class="result-label">Anomaly Rate</div>
+            <div class="result-value">{{ (predictionResults.anomalyRate * 100).toFixed(2) }}%</div>
+          </div>
+          
+          <div class="result-item">
+            <div class="result-label">Average Prediction Error</div>
+            <div class="result-value">{{ predictionResults.avgError.toFixed(4) }}</div>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+    
+    <mat-card-actions>
+      <div class="action-buttons">
+        <button mat-button (click)="goBack()">
+          <mat-icon>arrow_back</mat-icon>
+          Back to Model Training
+        </button>
+        
+        <button 
+          *ngIf="!simulationRunning && !isLoading" 
+          mat-raised-button 
+          color="primary" 
+          [disabled]="predictionForm.invalid" 
+          (click)="startSimulation()">
+          <mat-icon>play_arrow</mat-icon>
+          Start Simulation
+        </button>
+      </div>
+    </mat-card-actions>
+  </mat-card>
+</div>

@@ -1,0 +1,40 @@
+<div class="sidebar-container">
+  <div class="workflow-header">
+    <h3>Workflow Steps</h3>
+    <p>Complete steps in order</p>
+  </div>
+  
+  <mat-nav-list>
+    <a mat-list-item *ngFor="let item of navItems; let i = index" 
+       [routerLink]="item.route"
+       [class.active]="isActive(item.route)"
+       [class.locked]="!canAccessStep(item.step)"
+       [class.completed]="isStepCompleted(item.step)"
+       class="nav-item"
+       [attr.title]="getStepTooltip(item.step)">
+      
+      <div class="step-indicator" matListItemIcon>
+        <mat-icon *ngIf="isStepCompleted(item.step); else stepNumber">check_circle</mat-icon>
+        <ng-template #stepNumber>
+          <span class="step-number">{{ item.step }}</span>
+        </ng-template>
+      </div>
+      
+      <div class="step-content">
+        <span matListItemTitle class="step-title">{{ item.label }}</span>
+        <span matListItemLine class="step-description">{{ item.description }}</span>
+        <span *ngIf="!canAccessStep(item.step)" class="locked-indicator">
+          <mat-icon class="lock-icon">lock</mat-icon>
+          <span class="lock-text">Complete previous steps first</span>
+        </span>
+      </div>
+    </a>
+  </mat-nav-list>
+  
+  <div class="sidebar-footer">
+    <mat-divider></mat-divider>
+    <div class="version-info">
+      <span>IntelliInspect v1.0.0</span>
+    </div>
+  </div>
+</div>

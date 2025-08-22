@@ -1,0 +1,99 @@
+<div class="prediction-simulation-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Real-Time Prediction Simulation</mat-card-title>
+      <mat-card-subtitle>Visualize model predictions in real-time</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="simulation-controls">
+        <mat-form-field appearance="outline">
+          <mat-label>Simulation Start Date</mat-label>
+          <input matInput type="datetime-local" [(ngModel)]="simStart">
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Simulation End Date</mat-label>
+          <input matInput type="datetime-local" [(ngModel)]="simEnd">
+        </mat-form-field>
+        
+        <button mat-raised-button color="primary" 
+                [disabled]="isSimulating || !simStart || !simEnd"
+                (click)="startSimulation()">
+          <mat-icon>play_arrow</mat-icon>
+          {{ isSimulating ? 'Running...' : 'Start Simulation' }}
+        </button>
+        
+        <button mat-raised-button color="warn" 
+                [disabled]="!isSimulating"
+                (click)="stopSimulation()">
+          <mat-icon>stop</mat-icon>
+          Stop Simulation
+        </button>
+      </div>
+      
+      <div class="simulation-status" *ngIf="isSimulating">
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+        <p>Streaming predictions in real-time...</p>
+      </div>
+      
+      <div class="simulation-results">
+        <div class="chart-container">
+          <canvas baseChart
+            [data]="chartData"
+            [options]="chartOptions"
+            [type]="'line'">
+          </canvas>
+        </div>
+        
+        <div class="metrics-panel">
+          <h3>Real-time Statistics</h3>
+          <div class="metric-item">
+            <span class="metric-label">Total Predictions:</span>
+            <span class="metric-value">{{ totalPredictions }}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Pass Count:</span>
+            <span class="metric-value">{{ passCount }}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Fail Count:</span>
+            <span class="metric-value">{{ failCount }}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Average Confidence:</span>
+            <span class="metric-value">{{ (averageConfidence * 100) | number:'1.1-1' }}%</span>
+          </div>
+        </div>
+        
+        <div class="simulation-table" *ngIf="simulationData.length > 0">
+          <h3>Live Prediction Stream</h3>
+          <div class="table-container">
+            <table mat-table [dataSource]="simulationData" class="mat-elevation-z8">
+              <ng-container matColumnDef="timestamp">
+                <th mat-header-cell *matHeaderCellDef>Time</th>
+                <td mat-cell *matCellDef="let record">{{ record.synthetic_timestamp | date:'HH:mm:ss' }}</td>
+              </ng-container>
+              
+              <ng-container matColumnDef="prediction">
+                <th mat-header-cell *matHeaderCellDef>Prediction</th>
+                <td mat-cell *matCellDef="let record">
+                  <span [class]="record.prediction === 1 ? 'pass' : 'fail'">
+                    {{ record.prediction === 1 ? 'Pass' : 'Fail' }}
+                  </span>
+                </td>
+              </ng-container>
+              
+              <ng-container matColumnDef="confidence">
+                <th mat-header-cell *matHeaderCellDef>Confidence</th>
+                <td mat-cell *matCellDef="let record">{{ (record.confidence * 100) | number:'1.1-1' }}%</td>
+              </ng-container>
+              
+              <tr mat-header-row *matHeaderRowDef="['timestamp', 'prediction', 'confidence']"></tr>
+              <tr mat-row *matRowDef="let row; columns: ['timestamp', 'prediction', 'confidence'];"></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
